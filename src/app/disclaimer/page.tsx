@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import { AlertTriangle } from "lucide-react";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
-import { buildPageMetadata } from "@/lib/seo";
+import { buildPageMetadata, PARENT_SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Disclaimer | Vimal Tech SEO Services",
@@ -30,15 +29,6 @@ export default function DisclaimerPage() {
 
       <section className="bg-white py-14 sm:py-16">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-8 flex items-start gap-3 rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950">
-            <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-700" />
-            <div>
-              <strong>Verification Required Before Publication:</strong> Any
-              business-specific legal entity identifiers or regional compliance
-              disclosures must be verified prior to production launch.
-            </div>
-          </div>
-
           <div className="space-y-8 text-sm leading-relaxed text-[var(--color-text-secondary)] sm:text-base">
             <section>
               <h2 className="text-xl font-bold text-[var(--color-text-main)]">
@@ -60,21 +50,46 @@ export default function DisclaimerPage() {
               </h2>
               <p className="mt-2">
                 Vimal Tech SEO Services is an independent technical SEO service
-                provider and is not affiliated with, endorsed by, or sponsored
-                by Google or any other search engine provider.
+                division of <strong>Vimal Tech</strong> (
+                <a
+                  href={PARENT_SITE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-[var(--color-primary)] underline"
+                >
+                  https://vimaltech.dev/
+                </a>
+                ) and is not affiliated with, endorsed by, or sponsored by
+                Google or any other search engine provider.
               </p>
             </section>
 
             <section>
               <h2 className="text-xl font-bold text-[var(--color-text-main)]">
-                3. Informational Content Only
+                3. Informational Content &amp; Business Details
               </h2>
               <p className="mt-2">
                 Articles, glossary definitions, and SEO checklists are provided
                 for general educational purposes and do not constitute formal
-                legal, financial, or regulatory advice. [Verified Legal Entity
-                Name &amp; Contact Information — To Be Verified].
+                legal, financial, or regulatory advice.
               </p>
+              <div className="mt-4 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-light)] p-5 text-sm text-[var(--color-text-main)]">
+                <p className="font-semibold">Vimal Tech</p>
+                <p className="mt-1 text-[var(--color-text-secondary)]">
+                  MSME Registered Micro Enterprise &middot; Ministry of Micro,
+                  Small and Medium Enterprises, Government of India
+                </p>
+                <p className="mt-1 text-[var(--color-text-secondary)]">
+                  Udyam Registration Number:{" "}
+                  <span className="font-mono">UDYAM-GJ-25-0089795</span>
+                </p>
+                <p className="mt-2">
+                  Address: Virtual Office &middot; Valsad, Gujarat - India -
+                  396001
+                </p>
+                <p className="mt-1">Email: seo@vimaltech.dev</p>
+                <p className="mt-1">Mobile / WhatsApp: +91 9638 474047</p>
+              </div>
             </section>
           </div>
         </div>

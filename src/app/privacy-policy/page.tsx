@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
-import { AlertTriangle } from "lucide-react";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
-import { buildPageMetadata } from "@/lib/seo";
+import { buildPageMetadata, PARENT_SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Privacy Policy | Vimal Tech SEO Services",
   description:
-    "Privacy Policy framework for Vimal Tech SEO Services (https://seo.vimaltech.dev/).",
+    "Privacy Policy for Vimal Tech SEO Services (https://seo.vimaltech.dev/), operating under Vimal Tech.",
   path: "/privacy-policy",
 });
 
@@ -26,34 +25,37 @@ export default function PrivacyPolicyPage() {
             Privacy Policy
           </h1>
           <p className="mt-3 text-sm text-slate-300">
-            Vimal Tech SEO Services (https://seo.vimaltech.dev/)
+            Vimal Tech SEO Services (https://seo.vimaltech.dev/) &bull; Effective
+            Date: December 10, 2026
           </p>
         </div>
       </section>
 
       <section className="bg-white py-14 sm:py-16">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-8 flex items-start gap-3 rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950">
-            <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-700" />
-            <div>
-              <strong>Verification Required Before Publication:</strong>{" "}
-              Bracketed business-specific details below (such as registered
-              legal entity name, physical business address, effective date, and
-              designated privacy contact) must be verified and finalized prior
-              to production launch.
-            </div>
-          </div>
-
           <div className="space-y-8 text-sm leading-relaxed text-[var(--color-text-secondary)] sm:text-base">
             <section>
               <h2 className="text-xl font-bold text-[var(--color-text-main)]">
-                1. Overview
+                1. Overview &amp; Business Identity
               </h2>
               <p className="mt-2">
-                This Privacy Policy describes how Vimal Tech SEO Services
-                (&quot;Vimal Tech&quot;, [Verified Legal Entity Name]) handles
-                information collected through https://seo.vimaltech.dev/.
-                Effective Date: [Effective Date — To Be Verified].
+                This Privacy Policy describes how <strong>Vimal Tech</strong>{" "}
+                (&quot;Vimal Tech&quot;, &quot;we&quot;, &quot;our&quot;)
+                handles information collected through{" "}
+                <strong>https://seo.vimaltech.dev/</strong>, which operates as
+                the dedicated SEO Services subdomain under the parent website{" "}
+                <a
+                  href={PARENT_SITE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-[var(--color-primary)] underline"
+                >
+                  https://vimaltech.dev/
+                </a>
+                . Vimal Tech is an MSME Registered Micro Enterprise under the
+                Ministry of Micro, Small and Medium Enterprises, Government of
+                India (Udyam Registration Number:{" "}
+                <span className="font-mono">UDYAM-GJ-25-0089795</span>).
               </p>
             </section>
 
@@ -77,7 +79,8 @@ export default function PrivacyPolicyPage() {
                 Submitted information is used solely to review your website
                 inquiry, prepare preliminary SEO observations or service
                 proposals, and communicate with you regarding requested
-                services.
+                services. We do not sell or rent your personal or business
+                contact information to third parties.
               </p>
             </section>
 
@@ -86,9 +89,11 @@ export default function PrivacyPolicyPage() {
                 4. Data Retention &amp; Security
               </h2>
               <p className="mt-2">
-                [Data Retention Period &amp; Storage Jurisdiction — To Be
-                Verified]. We apply reasonable technical and organizational
-                measures to protect submitted inquiry information.
+                Inquiry and consultation details are retained only for as long
+                as necessary to respond to your request, deliver agreed
+                services, or satisfy applicable legal obligations in India. We
+                apply reasonable technical and organizational measures to
+                protect submitted inquiry information.
               </p>
             </section>
 
@@ -96,11 +101,19 @@ export default function PrivacyPolicyPage() {
               <h2 className="text-xl font-bold text-[var(--color-text-main)]">
                 5. Contact for Privacy Inquiries
               </h2>
-              <p className="mt-2">
-                For privacy-related questions or data requests, contact: [Privacy
-                Contact Email &amp; Registered Business Address — To Be
-                Verified].
-              </p>
+              <div className="mt-3 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-light)] p-5 text-sm text-[var(--color-text-main)]">
+                <p className="font-semibold">Vimal Tech</p>
+                <p className="mt-1 text-[var(--color-text-secondary)]">
+                  MSME Registered Micro Enterprise (Udyam:{" "}
+                  <span className="font-mono">UDYAM-GJ-25-0089795</span>)
+                </p>
+                <p className="mt-2">
+                  Address: Virtual Office &middot; Valsad, Gujarat - India -
+                  396001
+                </p>
+                <p className="mt-1">Email: seo@vimaltech.dev</p>
+                <p className="mt-1">Mobile / WhatsApp: +91 9638 474047</p>
+              </div>
             </section>
           </div>
         </div>

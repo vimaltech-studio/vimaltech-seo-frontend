@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
-import { AlertTriangle } from "lucide-react";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
-import { buildPageMetadata } from "@/lib/seo";
+import { buildPageMetadata, PARENT_SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Terms and Conditions | Vimal Tech SEO Services",
   description:
-    "Terms and Conditions framework for Vimal Tech SEO Services (https://seo.vimaltech.dev/).",
+    "Terms and Conditions for Vimal Tech SEO Services (https://seo.vimaltech.dev/), operating under Vimal Tech.",
   path: "/terms-and-conditions",
 });
 
@@ -26,32 +25,33 @@ export default function TermsAndConditionsPage() {
             Terms and Conditions
           </h1>
           <p className="mt-3 text-sm text-slate-300">
-            Vimal Tech SEO Services (https://seo.vimaltech.dev/)
+            Vimal Tech SEO Services (https://seo.vimaltech.dev/) &bull; Effective
+            Date: December 10, 2026
           </p>
         </div>
       </section>
 
       <section className="bg-white py-14 sm:py-16">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-8 flex items-start gap-3 rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950">
-            <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-700" />
-            <div>
-              <strong>Verification Required Before Publication:</strong>{" "}
-              Bracketed legal details (governing jurisdiction, registered entity
-              name, and effective date) must be reviewed and verified prior to
-              production publication.
-            </div>
-          </div>
-
           <div className="space-y-8 text-sm leading-relaxed text-[var(--color-text-secondary)] sm:text-base">
             <section>
               <h2 className="text-xl font-bold text-[var(--color-text-main)]">
                 1. Acceptance of Terms
               </h2>
               <p className="mt-2">
-                By accessing https://seo.vimaltech.dev/, you agree to these
-                Terms and Conditions on behalf of yourself or your
-                organization. Effective Date: [Effective Date — To Be Verified].
+                By accessing <strong>https://seo.vimaltech.dev/</strong> (the
+                SEO Services subdomain running under{" "}
+                <a
+                  href={PARENT_SITE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-[var(--color-primary)] underline"
+                >
+                  https://vimaltech.dev/
+                </a>
+                ), you agree to these Terms and Conditions on behalf of
+                yourself or your organization. These terms are effective as of
+                December 10, 2026.
               </p>
             </section>
 
@@ -64,7 +64,7 @@ export default function TermsAndConditionsPage() {
                 audits published on this website are provided for informational
                 purposes. Specific SEO service deliverables, timelines, and
                 commercial terms are governed by a separate written service
-                agreement.
+                agreement with Vimal Tech.
               </p>
             </section>
 
@@ -82,22 +82,35 @@ export default function TermsAndConditionsPage() {
 
             <section>
               <h2 className="text-xl font-bold text-[var(--color-text-main)]">
-                4. Intellectual Property
+                4. Intellectual Property &amp; Business Registration
               </h2>
               <p className="mt-2">
                 All original content, technical illustrations, and structure on
-                this website belong to Vimal Tech ([Verified Legal Entity Name])
-                unless otherwise noted.
+                this website belong to <strong>Vimal Tech</strong> (MSME
+                Registered Micro Enterprise under the Ministry of Micro, Small
+                and Medium Enterprises, Government of India &bull; Udyam
+                Registration Number:{" "}
+                <span className="font-mono">UDYAM-GJ-25-0089795</span>) unless
+                otherwise noted.
               </p>
             </section>
 
             <section>
               <h2 className="text-xl font-bold text-[var(--color-text-main)]">
-                5. Governing Law
+                5. Governing Law &amp; Contact
               </h2>
               <p className="mt-2">
-                These terms are governed by the laws of [Governing Jurisdiction
-                — To Be Verified].
+                These terms are governed by the laws of India, with jurisdiction
+                in Valsad, Gujarat, India. For questions regarding these terms,
+                contact Vimal Tech SEO at{" "}
+                <span className="font-medium text-[var(--color-text-main)]">
+                  seo@vimaltech.dev
+                </span>{" "}
+                or{" "}
+                <span className="font-medium text-[var(--color-text-main)]">
+                  +91 9638 474047
+                </span>{" "}
+                (Virtual Office &middot; Valsad, Gujarat - India - 396001).
               </p>
             </section>
           </div>
