@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowRight, ChevronDown, Compass, Menu, X } from "lucide-react";
+import { ArrowRight, ChevronDown, Moon, Sun, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 
 interface NavChild {
@@ -74,10 +75,29 @@ export function SiteHeader() {
   } | null>(null);
   const [mobileOpenPath, setMobileOpenPath] = useState<string | null>(null);
   const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
+  const [isDark, setIsDark] = useState(false);
   const navRef = useRef<HTMLElement>(null);
   const mobileMenuButtonRef = useRef<HTMLButtonElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const raf = requestAnimationFrame(() => {
+      setIsDark(document.documentElement.classList.contains("dark"));
+    });
+    return () => cancelAnimationFrame(raf);
+  }, []);
+
+  function toggleTheme() {
+    const nextDark = !isDark;
+    setIsDark(nextDark);
+    document.documentElement.classList.toggle("dark", nextDark);
+    try {
+      localStorage.setItem("theme", nextDark ? "dark" : "light");
+    } catch {
+      // ignore storage access errors
+    }
+  }
 
   const openDropdown =
     openDropdownState?.path === pathname ? openDropdownState.label : null;
@@ -162,12 +182,26 @@ export function SiteHeader() {
             href="/"
             className="flex shrink-0 items-center gap-2.5 rounded-md text-[var(--color-navy)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)]"
           >
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-[var(--color-navy)] text-white">
-              <Compass className="h-5 w-5 text-[var(--color-accent)]" />
-            </span>
+            <Image
+              src="/images/vimaltech-logo.png"
+              alt="Vimal Tech Logo"
+              width={48}
+              height={32}
+              priority
+              className="logo-light h-8 w-auto object-contain sm:h-9"
+            />
+            <Image
+              src="/images/vimaltech-logo-dark.png"
+              alt="Vimal Tech Logo"
+              width={48}
+              height={32}
+              priority
+              className="logo-dark h-8 w-auto object-contain sm:h-9"
+            />
             <div className="flex flex-col leading-tight">
-              <span className="text-sm font-bold tracking-tight text-[var(--color-navy)] sm:text-base">
-                Vimal Tech
+              <span className="font-[family-name:var(--font-montserrat)] text-sm font-extrabold italic tracking-tight uppercase sm:text-base">
+                <span className="brand-vimal text-[#000000]">Vimal</span>{" "}
+                <span className="text-[#EF5A00]">Tech</span>
               </span>
               <span className="text-[10px] font-medium tracking-wide text-[var(--color-text-secondary)] uppercase sm:text-[11px]">
                 SEO Services
@@ -260,8 +294,22 @@ export function SiteHeader() {
             })}
           </nav>
 
-          {/* Primary CTA + Mobile Drawer Trigger */}
+          {/* Primary CTA, Theme Toggle & Animated Mobile Drawer Trigger */}
           <div className="flex items-center gap-2 sm:gap-3">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+              aria-pressed={isDark}
+              className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-[var(--color-border)] bg-white text-[var(--color-text-main)] transition-colors hover:bg-[var(--color-bg-light)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)]"
+            >
+              {isDark ? (
+                <Sun className="h-4 w-4 text-amber-400" />
+              ) : (
+                <Moon className="h-4 w-4" />
+              )}
+            </button>
+
             <Link
               href="/free-seo-audit"
               className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-md bg-[var(--color-primary)] px-2.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[var(--color-primary-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)] sm:px-4 sm:text-sm"
@@ -280,13 +328,36 @@ export function SiteHeader() {
               aria-expanded={mobileOpen}
               aria-controls="mobile-nav-drawer"
               onClick={() => setMobileOpen(!mobileOpen)}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-[var(--color-border)] bg-white text-[var(--color-text-main)] transition-colors hover:bg-[var(--color-bg-light)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)] lg:hidden"
-            >
-              {mobileOpen ? (
-                <X className="h-5 w-5" />
-              ) : (
-                <Menu className="h-5 w-5" />
+              className={cn(
+                "inline-flex h-9 w-9 items-center justify-center rounded-md border bg-white transition-all duration-200 active:scale-95 hover:bg-[var(--color-bg-light)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)] lg:hidden",
+                mobileOpen
+                  ? "border-[var(--color-primary)] text-[var(--color-primary)]"
+                  : "border-[var(--color-border)] text-[var(--color-text-main)]"
               )}
+            >
+              <span
+                aria-hidden="true"
+                className="relative flex h-4 w-5 flex-col justify-between"
+              >
+                <span
+                  className={cn(
+                    "block h-0.5 w-full origin-center rounded-full bg-current transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                    mobileOpen && "translate-y-[7px] rotate-45"
+                  )}
+                />
+                <span
+                  className={cn(
+                    "block h-0.5 w-full origin-center rounded-full bg-current transition-all duration-200 ease-out",
+                    mobileOpen && "scale-x-0 opacity-0"
+                  )}
+                />
+                <span
+                  className={cn(
+                    "block h-0.5 w-full origin-center rounded-full bg-current transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                    mobileOpen && "-translate-y-[7px] -rotate-45"
+                  )}
+                />
+              </span>
             </button>
           </div>
         </div>
@@ -294,38 +365,62 @@ export function SiteHeader() {
       </header>
 
       {/* Mobile & Tablet Navigation Drawer (rendered outside <header> to avoid backdrop-filter containing block & z-index clipping) */}
-      {mobileOpen && (
-        <div className="fixed inset-0 z-[100] lg:hidden">
-          {/* Backdrop */}
-          <div
-            aria-hidden="true"
-            onClick={() => {
-              setMobileOpen(false);
-              mobileMenuButtonRef.current?.focus();
-            }}
-            className="fixed inset-0 bg-slate-950/60"
-          />
+      <div
+        aria-hidden={!mobileOpen}
+        className={cn(
+          "fixed inset-0 z-[100] transition-[visibility] duration-300 lg:hidden",
+          mobileOpen ? "visible pointer-events-auto" : "invisible pointer-events-none"
+        )}
+      >
+        {/* Backdrop */}
+        <div
+          aria-hidden="true"
+          onClick={() => {
+            setMobileOpen(false);
+            mobileMenuButtonRef.current?.focus();
+          }}
+          className={cn(
+            "fixed inset-0 bg-slate-950/60 backdrop-blur-[2px] transition-opacity duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+            mobileOpen ? "opacity-100" : "opacity-0"
+          )}
+        />
 
-          {/* Drawer Panel */}
-          <div
-            ref={drawerRef}
-            id="mobile-nav-drawer"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Mobile Navigation"
-            className="fixed inset-y-0 right-0 flex h-dvh w-full max-w-xs flex-col border-l border-[var(--color-border)] bg-white shadow-2xl"
-          >
+        {/* Drawer Panel */}
+        <div
+          ref={drawerRef}
+          id="mobile-nav-drawer"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mobile Navigation"
+          className={cn(
+            "fixed inset-y-0 right-0 flex h-dvh w-full max-w-xs flex-col border-l border-[var(--color-border)] bg-white shadow-2xl transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+            mobileOpen ? "translate-x-0" : "translate-x-full"
+          )}
+        >
             <div className="flex h-16 shrink-0 items-center justify-between border-b border-[var(--color-border)] px-4">
               <Link
                 href="/"
                 onClick={() => setMobileOpen(false)}
                 className="flex items-center gap-2 text-[var(--color-navy)]"
               >
-                <span className="flex h-8 w-8 items-center justify-center rounded-md bg-[var(--color-navy)] text-white">
-                  <Compass className="h-4 w-4 text-[var(--color-accent)]" />
-                </span>
-                <span className="text-sm font-bold text-[var(--color-navy)]">
-                  Vimal Tech SEO
+                <Image
+                  src="/images/vimaltech-logo.png"
+                  alt="Vimal Tech Logo"
+                  width={42}
+                  height={28}
+                  className="logo-light h-7 w-auto object-contain"
+                />
+                <Image
+                  src="/images/vimaltech-logo-dark.png"
+                  alt="Vimal Tech Logo"
+                  width={42}
+                  height={28}
+                  className="logo-dark h-7 w-auto object-contain"
+                />
+                <span className="font-[family-name:var(--font-montserrat)] text-sm font-extrabold italic tracking-tight uppercase">
+                  <span className="brand-vimal text-[#000000]">Vimal</span>{" "}
+                  <span className="text-[#EF5A00]">Tech</span>{" "}
+                  <span className="text-[var(--color-text-main)]">SEO</span>
                 </span>
               </Link>
               <button
@@ -336,9 +431,9 @@ export function SiteHeader() {
                   setMobileOpen(false);
                   mobileMenuButtonRef.current?.focus();
                 }}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-[var(--color-border)] text-[var(--color-text-main)] hover:bg-[var(--color-bg-light)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)]"
+                className="group inline-flex h-9 w-9 items-center justify-center rounded-md border border-[var(--color-border)] text-[var(--color-text-main)] transition-all duration-200 active:scale-95 hover:bg-[var(--color-bg-light)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)]"
               >
-                <X className="h-5 w-5" />
+                <X className="h-5 w-5 transition-transform duration-200 group-hover:rotate-90" />
               </button>
             </div>
 
@@ -447,8 +542,7 @@ export function SiteHeader() {
               </div>
             </nav>
           </div>
-        </div>
-      )}
+      </div>
     </>
   );
 }

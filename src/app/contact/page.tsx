@@ -59,7 +59,7 @@ export default function ContactPage() {
                         Business Email
                       </p>
                       <p className="mt-0.5 text-sm font-medium text-[var(--color-text-main)]">
-                        contact@vimaltech.dev
+                        seo@vimaltech.dev
                       </p>
                     </div>
                   </div>

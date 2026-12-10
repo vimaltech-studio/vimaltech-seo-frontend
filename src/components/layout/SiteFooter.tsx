@@ -1,5 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
-import { Compass, ExternalLink } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import { PARENT_SITE_URL } from "@/lib/seo";
 
 const footerGroups = [
@@ -47,12 +48,17 @@ export function SiteFooter() {
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <Link href="/" className="inline-flex items-center gap-2.5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-md bg-[var(--color-primary)] text-white">
-                <Compass className="h-5 w-5" />
-              </span>
+              <Image
+                src="/images/vimaltech-logo-dark.png"
+                alt="Vimal Tech Logo"
+                width={48}
+                height={32}
+                className="h-8 w-auto object-contain"
+              />
               <div className="flex flex-col leading-tight">
-                <span className="text-base font-bold tracking-tight text-white">
-                  Vimal Tech
+                <span className="font-[family-name:var(--font-montserrat)] text-base font-extrabold italic tracking-tight uppercase">
+                  <span className="text-white">Vimal</span>{" "}
+                  <span className="text-[#EF5A00]">Tech</span>
                 </span>
                 <span className="text-[11px] font-medium tracking-wider text-slate-400 uppercase">
                   SEO Services
