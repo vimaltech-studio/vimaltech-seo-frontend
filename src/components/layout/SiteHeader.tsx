@@ -124,7 +124,7 @@ export function SiteHeader() {
         setOpenDropdownState(null);
         if (mobileOpenPath !== null) {
           setMobileOpenPath(null);
-          mobileMenuButtonRef.current?.focus();
+          mobileMenuButtonRef.current?.focus({ preventScroll: true });
         }
       }
     }
@@ -141,10 +141,8 @@ export function SiteHeader() {
   useEffect(() => {
     if (!mobileOpen) return;
     const previousBodyOverflow = document.body.style.overflow;
-    const previousHtmlOverflow = document.documentElement.style.overflow;
     document.body.style.overflow = "hidden";
-    document.documentElement.style.overflow = "hidden";
-    closeButtonRef.current?.focus();
+    closeButtonRef.current?.focus({ preventScroll: true });
 
     function handleFocusTrap(event: KeyboardEvent) {
       if (event.key !== "Tab" || !drawerRef.current) return;
@@ -168,19 +166,18 @@ export function SiteHeader() {
     return () => {
       document.removeEventListener("keydown", handleFocusTrap);
       document.body.style.overflow = previousBodyOverflow;
-      document.documentElement.style.overflow = previousHtmlOverflow;
     };
   }, [mobileOpen]);
 
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-[var(--color-border)] bg-white/95 backdrop-blur-xs">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex h-16 items-center justify-between gap-3">
+      <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
+        <div className="flex h-16 items-center justify-between gap-2 sm:gap-3">
           {/* Brand Logo */}
           <Link
             href="/"
-            className="flex shrink-0 items-center gap-2.5 rounded-md text-[var(--color-navy)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)]"
+            className="flex min-w-0 shrink-0 items-center gap-1.5 rounded-md text-[var(--color-navy)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)] sm:gap-2.5"
           >
             <Image
               src="/images/vimaltech-logo.png"
@@ -188,7 +185,7 @@ export function SiteHeader() {
               width={48}
               height={32}
               priority
-              className="logo-light h-8 w-auto object-contain sm:h-9"
+              className="logo-light h-7 w-auto object-contain sm:h-9"
             />
             <Image
               src="/images/vimaltech-logo-dark.png"
@@ -196,14 +193,14 @@ export function SiteHeader() {
               width={48}
               height={32}
               priority
-              className="logo-dark h-8 w-auto object-contain sm:h-9"
+              className="logo-dark h-7 w-auto object-contain sm:h-9"
             />
             <div className="flex flex-col leading-tight">
-              <span className="font-[family-name:var(--font-montserrat)] text-sm font-extrabold italic tracking-tight uppercase sm:text-base">
+              <span className="font-[family-name:var(--font-montserrat)] text-xs font-extrabold italic tracking-tight uppercase sm:text-base">
                 <span className="brand-vimal text-[#000000]">Vimal</span>{" "}
                 <span className="text-[#EF5A00]">Tech</span>
               </span>
-              <span className="text-[10px] font-medium tracking-wide text-[var(--color-text-secondary)] uppercase sm:text-[11px]">
+              <span className="text-[9px] font-medium tracking-wide text-[var(--color-text-secondary)] uppercase sm:text-[11px]">
                 SEO Services
               </span>
             </div>
@@ -213,7 +210,7 @@ export function SiteHeader() {
           <nav
             ref={navRef}
             aria-label="Primary Navigation"
-            className="hidden items-center gap-1 lg:flex xl:gap-2"
+            className="hidden items-center gap-1 xl:flex xl:gap-2"
           >
             {navItems.map((item) => {
               const active = isPathActive(pathname, item.href);
@@ -231,7 +228,7 @@ export function SiteHeader() {
                         setOpenDropdown(isDropdownOpen ? null : item.label)
                       }
                       className={cn(
-                        "inline-flex items-center gap-1 rounded-md px-3 py-2 text-sm font-medium transition-colors hover:bg-[var(--color-bg-light)] hover:text-[var(--color-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)]",
+                        "inline-flex items-center gap-1 whitespace-nowrap rounded-md px-3 py-2 text-sm font-medium transition-colors hover:bg-[var(--color-bg-light)] hover:text-[var(--color-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)]",
                         active
                           ? "text-[var(--color-primary)]"
                           : "text-[var(--color-text-main)]"
@@ -282,7 +279,7 @@ export function SiteHeader() {
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    "rounded-md px-3 py-2 text-sm font-medium transition-colors hover:bg-[var(--color-bg-light)] hover:text-[var(--color-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)]",
+                    "whitespace-nowrap rounded-md px-3 py-2 text-sm font-medium transition-colors hover:bg-[var(--color-bg-light)] hover:text-[var(--color-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)]",
                     active
                       ? "text-[var(--color-primary)]"
                       : "text-[var(--color-text-main)]"
@@ -295,14 +292,13 @@ export function SiteHeader() {
           </nav>
 
           {/* Primary CTA, Theme Toggle & Animated Mobile Drawer Trigger */}
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-3">
             <button
               type="button"
               onClick={toggleTheme}
-              title={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
               aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
               aria-pressed={isDark}
-              className="group relative inline-flex h-9 w-9 items-center justify-center rounded-md border border-[var(--color-border)] bg-white text-[var(--color-text-main)] transition-all duration-200 active:scale-95 hover:border-[var(--color-primary)] hover:bg-[var(--color-bg-light)] hover:text-[var(--color-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)]"
+              className="group relative inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--color-border)] bg-white text-[var(--color-text-main)] transition-all duration-200 active:scale-95 hover:border-[var(--color-primary)] hover:bg-[var(--color-bg-light)] hover:text-[var(--color-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)] sm:h-9 sm:w-9"
             >
               {isDark ? (
                 <Sun className="h-4 w-4 text-amber-400 transition-transform duration-200 group-hover:rotate-45 group-hover:scale-110" />
@@ -319,7 +315,7 @@ export function SiteHeader() {
 
             <Link
               href="/free-seo-audit"
-              className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-md bg-[var(--color-primary)] px-2.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[var(--color-primary-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)] sm:px-4 sm:text-sm"
+              className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-md bg-[var(--color-primary)] px-2 py-1.5 text-[11px] font-semibold text-white transition-colors hover:bg-[var(--color-primary-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)] sm:px-4 sm:py-2 sm:text-sm"
             >
               <span className="sm:hidden">Free SEO Audit</span>
               <span className="hidden sm:inline">Request Free SEO Audit</span>
@@ -336,7 +332,7 @@ export function SiteHeader() {
               aria-controls="mobile-nav-drawer"
               onClick={() => setMobileOpen(!mobileOpen)}
               className={cn(
-                "inline-flex h-9 w-9 items-center justify-center rounded-md border bg-white transition-all duration-200 active:scale-95 hover:bg-[var(--color-bg-light)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)] lg:hidden",
+                "inline-flex h-8 w-8 items-center justify-center rounded-md border bg-white transition-all duration-200 active:scale-95 hover:bg-[var(--color-bg-light)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)] sm:h-9 sm:w-9 xl:hidden",
                 mobileOpen
                   ? "border-[var(--color-primary)] text-[var(--color-primary)]"
                   : "border-[var(--color-border)] text-[var(--color-text-main)]"
@@ -375,7 +371,7 @@ export function SiteHeader() {
       <div
         aria-hidden={!mobileOpen}
         className={cn(
-          "fixed inset-0 z-[100] transition-[visibility] duration-300 lg:hidden",
+          "fixed inset-0 z-[100] transition-[visibility] duration-300 xl:hidden",
           mobileOpen ? "visible pointer-events-auto" : "invisible pointer-events-none"
         )}
       >
@@ -384,10 +380,10 @@ export function SiteHeader() {
           aria-hidden="true"
           onClick={() => {
             setMobileOpen(false);
-            mobileMenuButtonRef.current?.focus();
+            mobileMenuButtonRef.current?.focus({ preventScroll: true });
           }}
           className={cn(
-            "fixed inset-0 bg-slate-950/60 backdrop-blur-[2px] transition-opacity duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+            "fixed inset-0 bg-slate-950/65 transition-opacity duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
             mobileOpen ? "opacity-100" : "opacity-0"
           )}
         />
@@ -436,7 +432,7 @@ export function SiteHeader() {
                 aria-label="Close navigation menu"
                 onClick={() => {
                   setMobileOpen(false);
-                  mobileMenuButtonRef.current?.focus();
+                  mobileMenuButtonRef.current?.focus({ preventScroll: true });
                 }}
                 className="group inline-flex h-9 w-9 items-center justify-center rounded-md border border-[var(--color-border)] text-[var(--color-text-main)] transition-all duration-200 active:scale-95 hover:bg-[var(--color-bg-light)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)]"
               >

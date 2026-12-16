@@ -3,6 +3,7 @@ import { Geist, Geist_Mono, Montserrat } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
+import { ScrollToTopButton } from "@/components/ui/ScrollToTopButton";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { buildOrganizationSchema, SITE_URL } from "@/lib/seo";
 
@@ -62,6 +63,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SiteHeader />
         <main className="flex-1">{children}</main>
         <SiteFooter />
+        <ScrollToTopButton />
       </body>
     </html>
   );
