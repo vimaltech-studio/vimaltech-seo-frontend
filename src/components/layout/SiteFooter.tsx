@@ -43,7 +43,7 @@ const footerGroups = [
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-[var(--color-border-dark)] bg-[var(--color-navy)] text-slate-300">
+    <footer className="border-t border-slate-600/80 bg-[var(--color-navy)] text-slate-300">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
@@ -112,7 +112,7 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-slate-800 pt-8 text-xs text-slate-400 sm:flex-row sm:items-center">
+        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-slate-600/80 pt-8 text-xs text-slate-400 sm:flex-row sm:items-center">
           <p>
             &copy; {new Date().getFullYear()} Vimal Tech SEO Services. A
             service division of{" "}
